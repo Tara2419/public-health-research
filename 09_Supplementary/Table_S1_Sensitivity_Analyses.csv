@@ -1,0 +1,49 @@
+"Dataset","Domain","Indicator","N","Test","Statistic","p_value","p_adjusted_BH","Effect_type","Effect_size","Median_difference"
+"Primary","Age","Internet use: seeking health information",27,"Friedman",107.148148148148,1.64048768739846e-21,6.69841029559978e-21,"Kendall's W",0.793689986282579,
+"Primary","Age","Internet use: seeking information on mental health",27,"Friedman",111.677248677249,1.81122678256242e-22,2.1734721390749e-21,"Kendall's W",0.827238879090731,
+"Primary","Age","Internet use: seeking information on physical health",27,"Friedman",107.10582010582,1.67460257389994e-21,6.69841029559978e-21,"Kendall's W",0.793376445228297,
+"Primary","Education","Internet use: seeking health information",27,"Friedman",52.0740740740741,4.92332482097776e-12,1.18159795703466e-11,"Kendall's W",0.964334705075446,
+"Primary","Education","Internet use: seeking information on mental health",27,"Friedman",40.962962962963,1.27351953567493e-09,2.54703907134986e-09,"Kendall's W",0.758573388203018,
+"Primary","Education","Internet use: seeking information on physical health",27,"Friedman",52.0740740740741,4.92332482097776e-12,1.18159795703466e-11,"Kendall's W",0.964334705075446,
+"Primary","Employment","Internet use: seeking health information",27,"Wilcoxon signed-rank",352,9.45913991776056e-05,0.000113509679013127,"Rank-biserial correlation",0.862433862433862,8.95
+"Primary","Employment","Internet use: seeking information on mental health",26,"Wilcoxon signed-rank",161,0.722161354202483,0.722161354202483,"Rank-biserial correlation",-0.0826210826210826,-0.93
+"Primary","Employment","Internet use: seeking information on physical health",26,"Wilcoxon signed-rank",324,0.000170661594105078,0.000186176284478266,"Rank-biserial correlation",0.846153846153846,9.5
+"Primary","Gender","Internet use: seeking health information",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,7.91256435124842e-06,"Rank-biserial correlation",1,13.45
+"Primary","Gender","Internet use: seeking information on mental health",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,7.91256435124842e-06,"Rank-biserial correlation",1,9.78
+"Primary","Gender","Internet use: seeking information on physical health",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,7.91256435124842e-06,"Rank-biserial correlation",1,13.05
+"Strict","Age","Internet use: seeking health information",26,"Friedman",108.21978021978,9.74169957637898e-22,5.84501974582739e-21,"Kendall's W",0.832459847844463,
+"Strict","Age","Internet use: seeking information on mental health",27,"Friedman",111.677248677249,1.81122678256242e-22,2.1734721390749e-21,"Kendall's W",0.827238879090731,
+"Strict","Age","Internet use: seeking information on physical health",27,"Friedman",107.10582010582,1.67460257389994e-21,6.69841029559978e-21,"Kendall's W",0.793376445228297,
+"Strict","Education","Internet use: seeking health information",26,"Friedman",50.0769230769231,1.3363933888088e-11,3.20734413314112e-11,"Kendall's W",0.96301775147929,
+"Strict","Education","Internet use: seeking information on mental health",27,"Friedman",40.962962962963,1.27351953567493e-09,2.54703907134986e-09,"Kendall's W",0.758573388203018,
+"Strict","Education","Internet use: seeking information on physical health",27,"Friedman",52.0740740740741,4.92332482097776e-12,1.47699744629333e-11,"Kendall's W",0.964334705075446,
+"Strict","Employment","Internet use: seeking health information",24,"Wilcoxon signed-rank",281,0.000192568328661774,0.000231081994394129,"Rank-biserial correlation",0.873333333333333,8.97
+"Strict","Employment","Internet use: seeking information on mental health",21,"Wilcoxon signed-rank",115,1,1,"Rank-biserial correlation",-0.00432900432900433,-0.780000000000001
+"Strict","Employment","Internet use: seeking information on physical health",21,"Wilcoxon signed-rank",221,0.000262696784705367,0.000286578310587673,"Rank-biserial correlation",0.913419913419913,9.92
+"Strict","Gender","Internet use: seeking health information",26,"Wilcoxon signed-rank",351,8.80366976890794e-06,1.17382263585439e-05,"Rank-biserial correlation",1,12.93
+"Strict","Gender","Internet use: seeking information on mental health",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,8.90163489515447e-06,"Rank-biserial correlation",1,9.78
+"Strict","Gender","Internet use: seeking information on physical health",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,8.90163489515447e-06,"Rank-biserial correlation",1,13.05
+"Without_b","Age","Internet use: seeking health information",26,"Friedman",108.21978021978,9.74169957637898e-22,5.84501974582739e-21,"Kendall's W",0.832459847844463,
+"Without_b","Age","Internet use: seeking information on mental health",27,"Friedman",111.677248677249,1.81122678256242e-22,2.1734721390749e-21,"Kendall's W",0.827238879090731,
+"Without_b","Age","Internet use: seeking information on physical health",27,"Friedman",107.10582010582,1.67460257389994e-21,6.69841029559978e-21,"Kendall's W",0.793376445228297,
+"Without_b","Education","Internet use: seeking health information",26,"Friedman",50.0769230769231,1.3363933888088e-11,3.20734413314112e-11,"Kendall's W",0.96301775147929,
+"Without_b","Education","Internet use: seeking information on mental health",27,"Friedman",40.962962962963,1.27351953567493e-09,2.54703907134986e-09,"Kendall's W",0.758573388203018,
+"Without_b","Education","Internet use: seeking information on physical health",27,"Friedman",52.0740740740741,4.92332482097776e-12,1.47699744629333e-11,"Kendall's W",0.964334705075446,
+"Without_b","Employment","Internet use: seeking health information",26,"Wilcoxon signed-rank",326,0.000139137436005469,0.000166964923206563,"Rank-biserial correlation",0.857549857549858,8.97
+"Without_b","Employment","Internet use: seeking information on mental health",26,"Wilcoxon signed-rank",161,0.722161354202483,0.722161354202483,"Rank-biserial correlation",-0.0826210826210826,-0.93
+"Without_b","Employment","Internet use: seeking information on physical health",26,"Wilcoxon signed-rank",324,0.000170661594105078,0.000186176284478266,"Rank-biserial correlation",0.846153846153846,9.5
+"Without_b","Gender","Internet use: seeking health information",26,"Wilcoxon signed-rank",351,8.80366976890794e-06,1.17382263585439e-05,"Rank-biserial correlation",1,12.93
+"Without_b","Gender","Internet use: seeking information on mental health",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,8.90163489515447e-06,"Rank-biserial correlation",1,9.78
+"Without_b","Gender","Internet use: seeking information on physical health",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,8.90163489515447e-06,"Rank-biserial correlation",1,13.05
+"Without_u","Age","Internet use: seeking health information",27,"Friedman",107.148148148148,1.64048768739846e-21,6.69841029559978e-21,"Kendall's W",0.793689986282579,
+"Without_u","Age","Internet use: seeking information on mental health",27,"Friedman",111.677248677249,1.81122678256242e-22,2.1734721390749e-21,"Kendall's W",0.827238879090731,
+"Without_u","Age","Internet use: seeking information on physical health",27,"Friedman",107.10582010582,1.67460257389994e-21,6.69841029559978e-21,"Kendall's W",0.793376445228297,
+"Without_u","Education","Internet use: seeking health information",27,"Friedman",52.0740740740741,4.92332482097776e-12,1.18159795703466e-11,"Kendall's W",0.964334705075446,
+"Without_u","Education","Internet use: seeking information on mental health",27,"Friedman",40.962962962963,1.27351953567493e-09,2.54703907134986e-09,"Kendall's W",0.758573388203018,
+"Without_u","Education","Internet use: seeking information on physical health",27,"Friedman",52.0740740740741,4.92332482097776e-12,1.18159795703466e-11,"Kendall's W",0.964334705075446,
+"Without_u","Employment","Internet use: seeking health information",25,"Wilcoxon signed-rank",305,0.000133029487111372,0.000159635384533646,"Rank-biserial correlation",0.876923076923077,8.95
+"Without_u","Employment","Internet use: seeking information on mental health",21,"Wilcoxon signed-rank",115,1,1,"Rank-biserial correlation",-0.00432900432900433,-0.780000000000001
+"Without_u","Employment","Internet use: seeking information on physical health",21,"Wilcoxon signed-rank",221,0.000262696784705367,0.000286578310587673,"Rank-biserial correlation",0.913419913419913,9.92
+"Without_u","Gender","Internet use: seeking health information",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,7.91256435124842e-06,"Rank-biserial correlation",1,13.45
+"Without_u","Gender","Internet use: seeking information on mental health",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,7.91256435124842e-06,"Rank-biserial correlation",1,9.78
+"Without_u","Gender","Internet use: seeking information on physical health",27,"Wilcoxon signed-rank",378,5.93442326343631e-06,7.91256435124842e-06,"Rank-biserial correlation",1,13.05

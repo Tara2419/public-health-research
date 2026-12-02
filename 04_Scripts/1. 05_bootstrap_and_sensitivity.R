@@ -238,3 +238,5 @@ ggsave("06_Figures/Figure_6_Gender_Employment_Final.png",
        plot = p6, width = 9, height = 4, dpi = 300)
 ggsave("06_Figures/Figure_7_Education_Age_Final.png",
        plot = p7, width = 9, height = 4, dpi = 300)
+
+dir.create("07_Tables", showWarnings = FALSE)
