@@ -1,2 +1,38 @@
-# public-health-research
-Independent public health research, statistical analysis, and data visualization using R and Quarto.
+# Online Health Information Seeking in the EU, 2025
+
+An independent public health study by Tahereh Tatarijeh using 2025 Eurostat data for the 27 EU member states. The study examines differences in online searches for general, mental, and physical health information by sex, age, education, and employment status.
+
+**Manuscript status:** In preparation.
+
+## Methods
+
+Countries are the units of comparison. The analysis uses paired Wilcoxon signed-rank tests for sex and employment comparisons and Friedman tests for age and education comparisons. P-values are adjusted using the Benjamini–Hochberg procedure within each scenario.
+
+The primary analysis uses 5,000 country-level bootstrap replicates to estimate 95% confidence intervals. Sensitivity analyses assess how the results change when observations flagged by Eurostat with `b`, `u`, or both are excluded. The script compares the recalculated sensitivity results with the existing Table S1 and prints the comparison.
+
+## Run the bootstrap and sensitivity analysis
+
+Open `public-health-research.Rproj` in RStudio. Install the required packages once:
+
+```r
+install.packages(c("dplyr", "tidyr", "ggplot2"))
+```
+
+From the project root, run the bootstrap and sensitivity script:
+
+```r
+script <- list.files(
+  "04_Scripts",
+  pattern = "bootstrap_and_sensitivity\\.R$",
+  full.names = TRUE
+)
+stopifnot(length(script) == 1L)
+source(script)
+```
+
+| Role | Path |
+|---|---|
+| Cleaned 2025 Eurostat input data | [`03_Data/eurostat_2025_clean.csv`](03_Data/eurostat_2025_clean.csv) |
+| Reference sensitivity table | [`09_Supplementary/Table_S1_Sensitivity_Analyses.csv`](09_Supplementary/Table_S1_Sensitivity_Analyses.csv) |
+| Generated bootstrap results | `07_Tables/Bootstrap_Final_2025.csv` |
+| Generated figures | Figures 5–7 in `06_Figures/` |
