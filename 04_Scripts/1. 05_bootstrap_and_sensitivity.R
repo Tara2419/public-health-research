@@ -158,7 +158,7 @@ print(all.equal(
 
 set.seed(2026)
 bootstrap_check <- run_scenario("Primary", iterations = 5000L)
-
+dir.create("07_Tables", showWarnings = FALSE)
 write.csv(
   bootstrap_check,
   "07_Tables/Bootstrap_Final_2025.csv",
