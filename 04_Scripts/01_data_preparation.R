@@ -20,30 +20,34 @@ str(raw_data)
 # 3. Assess missing values
 sum(is.na(raw_data$OBS_VALUE))
 
-table(raw_data$indic_is,
-      is.na(raw_data$OBS_VALUE))
+table(
+  raw_data$indic_is,
+  is.na(raw_data$OBS_VALUE)
+)
 
-table(raw_data$ind_type,
-      is.na(raw_data$OBS_VALUE))
+table(
+  raw_data$ind_type,
+  is.na(raw_data$OBS_VALUE)
+)
 
 # 4. Assess data quality flags
 table(raw_data$OBS_FLAG, useNA = "always")
 
-table(raw_data$OBS_FLAG,
-      is.na(raw_data$OBS_VALUE))
+table(
+  raw_data$OBS_FLAG,
+  is.na(raw_data$OBS_VALUE)
+)
 
 # 5. Create dataset with available observations
 clean_data <- subset(raw_data, !is.na(OBS_VALUE))
 
 # 6. Check duplicate observations
-sum(duplicated(clean_data[
-  c("geo", "ind_type", "indic_is",
-    "TIME_PERIOD", "unit")
-]))
+sum(
+  duplicated(clean_data[c("geo", "ind_type", "indic_is", "TIME_PERIOD", "unit")])
+)
 
 # 7. Check valid percentage range
-sum(clean_data$OBS_VALUE < 0 |
-      clean_data$OBS_VALUE > 100)
+sum(clean_data$OBS_VALUE < 0 | clean_data$OBS_VALUE > 100)
 
 # 8. Check geographical coverage
 sort(unique(clean_data$geo))
