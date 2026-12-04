@@ -4,6 +4,10 @@ An independent public health study by Tahereh Tatarijeh using 2025 Eurostat data
 
 **Manuscript status:** In preparation.
 
+![Online mental and physical health information seeking across the EU, 2025](Figure_4_EU_Health_Map.png)
+
+*Source: Eurostat (2025). Geographic boundaries: GISCO (2024).*
+
 ## Methods
 
 Countries are the units of comparison. The analysis uses paired Wilcoxon signed-rank tests for sex and employment comparisons and Friedman tests for age and education comparisons. P-values are adjusted using the Benjamini–Hochberg procedure within each scenario.
