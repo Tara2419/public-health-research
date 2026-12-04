@@ -1,6 +1,7 @@
 
 library(dplyr)
 library(tidyr)
+
 eu27 <- c(
   "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czechia",
   "Denmark", "Estonia", "Finland", "France", "Germany", "Greece",
@@ -27,6 +28,7 @@ domain_groups <- list(
 analysis_main <- read.csv("03_Data/eurostat_2025_clean.csv") |>
   filter(geo %in% eu27) |>
   mutate(OBS_FLAG_clean = trimws(coalesce(as.character(OBS_FLAG), "")))
+
 indicators <- c(
   "Internet use: seeking health information",
   "Internet use: seeking information on mental health",
@@ -75,20 +77,22 @@ kendall_w <- function(ranks) {
 
 run_comparison <- function(dat, scenario, domain, indicator, iterations = 0L) {
   groups <- domain_groups[[domain]]
-  
   wide <- dat |>
     filter(indic_is == indicator, ind_type %in% groups) |>
     select(geo, ind_type, OBS_VALUE) |>
     pivot_wider(names_from = ind_type, values_from = OBS_VALUE) |>
     drop_na(all_of(groups))
-  
+
   n <- nrow(wide)
   stopifnot(n >= 3L)
-  
+
   if (domain %in% c("Gender", "Employment")) {
     gaps <- wide[[groups[1]]] - wide[[groups[2]]]
     test <- wilcox.test(
-      wide[[groups[1]]], wide[[groups[2]]], paired = TRUE, exact = FALSE
+      wide[[groups[1]]],
+      wide[[groups[2]]],
+      paired = TRUE,
+      exact = FALSE
     )
     calculate <- function(rows) {
       c(effect = rank_biserial(gaps[rows]), gap = median(gaps[rows]))
@@ -101,14 +105,19 @@ run_comparison <- function(dat, scenario, domain, indicator, iterations = 0L) {
       c(effect = kendall_w(ranks[rows, , drop = FALSE]), gap = NA_real_)
     }
   }
-  
+
   observed <- calculate(seq_len(n))
   result <- tibble(
-    Dataset = scenario, Domain = domain, Indicator = indicator,
-    N = n, Statistic = unname(test$statistic), p_value = test$p.value,
-    Effect_size = observed[["effect"]], Median_difference = observed[["gap"]]
+    Dataset = scenario,
+    Domain = domain,
+    Indicator = indicator,
+    N = n,
+    Statistic = unname(test$statistic),
+    p_value = test$p.value,
+    Effect_size = observed[["effect"]],
+    Median_difference = observed[["gap"]]
   )
-  
+
   if (iterations > 0L) {
     draws <- replicate(iterations, calculate(sample.int(n, n, replace = TRUE)))
     effect_ci <- quantile(draws["effect", ], c(.025, .975), na.rm = TRUE)
@@ -118,7 +127,7 @@ run_comparison <- function(dat, scenario, domain, indicator, iterations = 0L) {
     result$Median_CI_low <- unname(gap_ci[1])
     result$Median_CI_high <- unname(gap_ci[2])
   }
-  
+
   result
 }
 
@@ -134,11 +143,12 @@ run_scenario <- function(scenario, iterations = 0L) {
 sensitivity_check <- bind_rows(lapply(names(scenarios), run_scenario))
 stopifnot(nrow(sensitivity_check) == 48L)
 
-# Compare the reconstructed results with the existing sensitivity table.
+# Compare sensitivity results with Table S1.
 reference_columns <- c(
   "Dataset", "Domain", "Indicator", "N", "Statistic", "p_value",
   "Effect_size", "Median_difference", "p_adjusted_BH"
 )
+
 ordered_results <- function(x) {
   x |>
     select(all_of(reference_columns)) |>
@@ -146,9 +156,8 @@ ordered_results <- function(x) {
     arrange(Dataset, Domain, Indicator) |>
     as.data.frame()
 }
-s1_reference <- read.csv(
-  "09_Supplementary/Table_S1_Sensitivity_Analyses.csv"
-)
+
+s1_reference <- read.csv("09_Supplementary/Table_S1_Sensitivity_Analyses.csv")
 
 print(all.equal(
   ordered_results(sensitivity_check),
@@ -158,6 +167,7 @@ print(all.equal(
 
 set.seed(2026)
 bootstrap_check <- run_scenario("Primary", iterations = 5000L)
+
 dir.create("07_Tables", showWarnings = FALSE)
 write.csv(
   bootstrap_check,
@@ -166,7 +176,7 @@ write.csv(
   na = ""
 )
 
-# Recreate manuscript Figures 5–7 from the final bootstrap results
+# Recreate manuscript Figures 5–7.
 library(ggplot2)
 
 effect_data <- read.csv("07_Tables/Bootstrap_Final_2025.csv")
@@ -193,7 +203,8 @@ p5 <- ggplot(employment, aes(y = Health)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
   geom_segment(
     aes(x = Median_CI_low, xend = Median_CI_high, yend = Health),
-    linewidth = 0.8, colour = "#245B83"
+    linewidth = 0.8,
+    colour = "#245B83"
   ) +
   geom_point(aes(x = Median_difference), size = 3, colour = "#245B83") +
   labs(
@@ -232,11 +243,26 @@ p7 <- plot_effects(
 
 dir.create("06_Figures", showWarnings = FALSE)
 
-ggsave("06_Figures/Figure_5_Employment_Differences_Final.png",
-       plot = p5, width = 8, height = 4, dpi = 300)
-ggsave("06_Figures/Figure_6_Gender_Employment_Final.png",
-       plot = p6, width = 9, height = 4, dpi = 300)
-ggsave("06_Figures/Figure_7_Education_Age_Final.png",
-       plot = p7, width = 9, height = 4, dpi = 300)
+ggsave(
+  "06_Figures/Figure_5_Employment_Differences_Final.png",
+  plot = p5,
+  width = 8,
+  height = 4,
+  dpi = 300
+)
+ggsave(
+  "06_Figures/Figure_6_Gender_Employment_Final.png",
+  plot = p6,
+  width = 9,
+  height = 4,
+  dpi = 300
+)
+ggsave(
+  "06_Figures/Figure_7_Education_Age_Final.png",
+  plot = p7,
+  width = 9,
+  height = 4,
+  dpi = 300
+)
 
 dir.create("07_Tables", showWarnings = FALSE)
